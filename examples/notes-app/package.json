@@ -1,0 +1,38 @@
+{
+  "manifest": {
+    "schemaVersion": 1,
+    "kind": "rast-package",
+    "id": "notes-example",
+    "type": "app",
+    "name": "Notes Example",
+    "description": "Minimal web page app showing RAST files, per-account storage and AI Agent commands (template example).",
+    "homepage": "https://github.com/Enricko/rast-package-template",
+    "license": "MIT",
+    "publisher": {
+      "id": "enricko",
+      "name": "Enricko",
+      "url": "https://github.com/Enricko"
+    },
+    "minRastVersion": "0.9.20",
+    "app": {
+      "id": "notes-example",
+      "window": {
+        "entry": "web/index.html",
+        "sdk": 1,
+        "defaultSize": { "w": 840, "h": 580 },
+        "minSize": { "w": 420, "h": 320 },
+        "opens": [".txt", ".md"]
+      }
+    },
+    "notes": "Self-contained web page app. Runs in a sandboxed frame with RAST files, per-account storage and AI Agent commands (including background server windows)."
+  },
+  "source": {
+    "version": "1.0.0",
+    "url": "https://github.com/Enricko/rast-package-template",
+    "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "targets": {
+    "linux-x86_64": "ubuntu-24.04",
+    "linux-aarch64": "ubuntu-24.04-arm"
+  }
+}

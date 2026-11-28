@@ -10,7 +10,7 @@ permissions:
 
 env:
   # RAST release that ships the Rust package-authoring commands.
-  RAST_VERSION: "0.11.10"
+  RAST_VERSION: "0.9.20"
 
 jobs:
   build:
@@ -49,3 +49,11 @@ jobs:
             --repo "${{ github.repository }}" --dist dist --allow-missing \
             --out dist/rast-package.json
           ./bin/rast package validate dist/rast-package.json --dist dist
+      - name: Example web app packages and validates
+        if: matrix.target == 'linux-x86_64'
+        run: |
+          set -euo pipefail
+          bash examples/notes-app/build.sh dist-app
+          ./bin/rast package manifest --package examples/notes-app/package.json             --tag "v$(sed -n 's/^[[:space:]]*"version": "\([^"]*\)".*/\1/p' examples/notes-app/package.json | head -n 1)-1"             --repo "${{ github.repository }}" --dist dist-app --out dist-app/rast-package.json
+          ./bin/rast package embed-icon examples/notes-app/icon.svg --manifest dist-app/rast-package.json
+          ./bin/rast package validate dist-app/rast-package.json --dist dist-app

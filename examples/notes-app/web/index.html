@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Notes Example</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- RAST's web_bridge.js looks for [data-rast-app][id] (or canvas[id]),
+       sets data-host="page" when framed inside RAST, and relays files and
+       AI Agent commands using the name declared in data-rast-app. -->
+  <main id="notes" data-rast-app="notes">
+    <header class="toolbar">
+      <div class="title">
+        <span id="doc-name">untitled.md</span>
+        <span id="doc-dirty" class="badge" hidden>Unsaved</span>
+      </div>
+      <div class="actions">
+        <button id="btn-wrap" type="button">Wrap: On</button>
+        <button id="btn-open" type="button">Open</button>
+        <button id="btn-save" type="button">Save</button>
+        <button id="btn-save-as" type="button">Save As</button>
+        <input id="file-input" type="file" accept=".txt,.md,text/plain,text/markdown" hidden>
+      </div>
+    </header>
+    <textarea id="editor" spellcheck="true" placeholder="Write a note..."></textarea>
+    <footer class="status">
+      <span id="status-counts">0 lines, 0 chars</span>
+      <span id="status-mode">Standalone</span>
+    </footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
