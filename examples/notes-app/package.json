@@ -13,7 +13,7 @@
       "name": "Enricko",
       "url": "https://github.com/Enricko"
     },
-    "minRastVersion": "0.9.20",
+    "minRastVersion": "0.9.21",
     "app": {
       "id": "notes-example",
       "window": {

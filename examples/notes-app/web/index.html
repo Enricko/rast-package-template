@@ -30,6 +30,8 @@
       <span id="status-mode">Standalone</span>
     </footer>
   </main>
-  <script src="app.js"></script>
+  <!-- defer: the app starts after RAST's scripts (added just before </body>),
+       so its storage and the bridge's listeners are in place first. -->
+  <script src="app.js" defer></script>
 </body>
 </html>

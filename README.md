@@ -107,9 +107,14 @@ RAST supports desktop app packages (`type: "app"`) in two window shapes:
 [`examples/notes-app/`](examples/notes-app/) is a complete, minimal web page
 app showing how a web app integrates with RAST and AI Agent:
 
-- **RAST files (RAST 0.9.20+):** RAST injects its bridge script into the
-  sandboxed page and looks for `<main id="notes" data-rast-app="notes">` (or a
-  `canvas[id]` element). When framed in RAST, the bridge sets `data-host="page"`.
+- **RAST files (RAST 0.9.21+; 0.9.20 takes only a Craft app's `canvas[id]`):**
+  RAST injects its bridge script into the sandboxed page and looks for
+  `<main id="notes" data-rast-app="notes">` (or a `canvas[id]` element). When
+  framed in RAST, the bridge sets `data-host="page"`.
+  - RAST adds its scripts just before `</body>`: load the app's script with
+    `defer` (or as `type="module"`) so it starts after them. A plain
+    `<script>` above that point runs first: its `ready` event goes unheard,
+    and RAST then shows the app without RAST files.
   - The app dispatches `<name>:ready`, `<name>:save` (`{ name, bytes: ArrayBuffer, id, saveAs }`),
     `<name>:dirty`, and `<name>:failed` on that element.
   - The app listens for `<name>:open` (`{ name, bytes }`) and `<name>:saved` (`{ id }`).
@@ -119,7 +124,7 @@ app showing how a web app integrates with RAST and AI Agent:
   `indexedDB` calls inside the web app are transparently stored per account on
   the RAST server, following the user across browsers and into background server
   windows.
-- **AI Agent & background server windows:** Exposing
+- **AI Agent & background server windows (AI Agent 1.10.0+):** Exposing
   `window.<name>.request(method, params)` lets AI Agent work in the app — even
   in a server-side background window after the user closes their browser tab.
   - Implement your app's own methods (`engine.commands`, `engine.execute`,
