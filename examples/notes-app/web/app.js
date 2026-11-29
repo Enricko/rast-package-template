@@ -46,6 +46,13 @@
     hostEl.dispatchEvent(new CustomEvent(`${APP_NAME}:${kind}`, { detail }));
   }
 
+  // Send a desktop notification (bottom-right popup + Notification Center)
+  // when running inside RAST 0.9.23+. Falls back silently when standalone.
+  function notify(title, body = "", kind = "info", extra = {}) {
+    if (!inRastHost()) return;
+    emit("notify", { title, body, kind, persist: true, ...extra });
+  }
+
   function updateStatus() {
     const text = editor.value;
     const lines = text.length === 0 ? 0 : text.split("\n").length;
@@ -103,6 +110,7 @@
         resolve: () => {
           clearTimeout(timer);
           setDirty(false);
+          notify("Note saved", docName, "success");
           resolve({ saved: true, name: docName });
         },
         reject: (err) => {

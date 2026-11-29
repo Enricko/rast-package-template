@@ -120,6 +120,23 @@ app showing how a web app integrates with RAST and AI Agent:
   - The app listens for `<name>:open` (`{ name, bytes }`) and `<name>:saved` (`{ id }`).
   - Declaring `app.window.opens` (for example `[".txt", ".md"]`) adds **Open in
     Notes Example** to File Station.
+- **Desktop notifications & Notification Center (RAST 0.9.23+):** Every app —
+  current and future — can post bottom-right popups that are persisted to the
+  user's tray Notification Center (with unread badges, filters, and Do Not
+  Disturb):
+  - **Web page apps:** dispatch `<name>:notify` on the `[data-rast-app]` element
+    with `{ title, body?, kind?: "info"|"success"|"warning"|"error", persist?, actionParams? }`,
+    or call the injected helper `window.rastNotify({ title, body, kind })`.
+    RAST automatically labels the notification with your app's name and opens
+    your app when clicked in the Notification Center.
+  - **Window SDK v1 apps:** call `ctx.notify({ title, body, kind, actionApp, actionParams, persist })`,
+    or use `ctx.toast.info/success/warning/error(...)` — every app gets an
+    app-scoped `ctx.toast` that automatically tags notifications with the app's
+    identity and records them in Notification Center.
+  - **App servers (Host API v5):** `POST /v1/notifications` over `host.sock` with
+    `{ scope, kind, title, body?, actionApp?, actionParams? }` where `scope` is
+    `{ to: "user", userId }`, `{ to: "users", userIds }`, `{ to: "admins" }`,
+    `{ to: "userAndAdmins", userId }`, or `{ to: "all" }`.
 - **Per-account storage (RAST 0.9.21+):** Standard `localStorage` and
   `indexedDB` calls inside the web app are transparently stored per account on
   the RAST server, following the user across browsers and into background server
